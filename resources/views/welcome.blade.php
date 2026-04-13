@@ -1,5 +1,285 @@
 @extends('layouts.app')
 
+@section('title', 'Beranda')
+
+@section('content')
+    <!-- HERO SECTION -->
+    <section class="section" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: white; margin-bottom: 0; padding: 80px 0; margin-left: -12px; margin-right: -12px; margin-top: -20px; width: auto;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h1 style="font-size: 48px; font-weight: 700; margin-bottom: 24px; line-height: 1.2; color: white;">
+                        Wujudkan Kota Bersih Bersama SIBERSIH
+                    </h1>
+                    <p style="font-size: 18px; margin-bottom: 24px; opacity: 0.95; line-height: 1.6; color: white;">
+                        Sistem pelaporan sampah liar yang mudah, cepat, dan efektif. Kontribusi Anda membantu menjaga kebersihan dan kesehatan lingkungan kota.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        @auth
+                            <a href="{{ route('reports.create') }}" class="btn btn-light btn-lg" style="font-weight: 600;">
+                                <i class="bi bi-plus-circle"></i> Buat Laporan Baru
+                            </a>
+                            <a href="{{ route('reports.index') }}" class="btn btn-outline-light btn-lg" style="font-weight: 600;">
+                                <i class="bi bi-file-earmark-text"></i> Lihat Laporan Saya
+                            </a>
+                        @else
+                            <a href="{{ route('login') }}" class="btn btn-light btn-lg" style="font-weight: 600;">
+                                <i class="bi bi-box-arrow-in-right"></i> Login Sekarang
+                            </a>
+                            <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg" style="font-weight: 600;">
+                                <i class="bi bi-person-plus"></i> Daftar Gratis
+                            </a>
+                        @endauth
+                    </div>
+                    <div style="margin-top: 32px; display: flex; gap: 32px; font-size: 14px;">
+                        <div>
+                            <p style="font-weight: 600; font-size: 20px; margin-bottom: 4px;">{{ \App\Models\Report::count() ?: 0 }}</p>
+                            <p style="opacity: 0.9;">Laporan Masuk</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; font-size: 20px; margin-bottom: 4px;">{{ \App\Models\Report::where('status', 'completed')->count() ?: 0 }}</p>
+                            <p style="opacity: 0.9;">Laporan Selesai</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; font-size: 20px; margin-bottom: 4px;">{{ \App\Models\User::where('role', 'user')->count() ?: 0 }}</p>
+                            <p style="opacity: 0.9;">Pengguna Aktif</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <svg style="width: 100%; max-width: 400px; height: auto;" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="200" cy="200" r="150" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="2"/>
+                        <circle cx="200" cy="200" r="100" fill="rgba(255,255,255,0.15)"/>
+                        <path d="M200 100 L240 160 L200 180 L160 160 Z" fill="white" opacity="0.8"/>
+                        <circle cx="200" cy="250" r="20" fill="white" opacity="0.6"/>
+                        <circle cx="160" cy="240" r="15" fill="white" opacity="0.5"/>
+                        <circle cx="240" cy="240" r="15" fill="white" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FITUR UTAMA -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fitur Unggulan</h2>
+                <p>SIBERSIH menyediakan fitur lengkap untuk pelaporan dan monitoring kebersihan lingkungan secara real-time</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Feature 1: Pelaporan -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div style="font-size: 48px; color: var(--primary-green); margin-bottom: 16px;">
+                                <i class="bi bi-flag"></i>
+                            </div>
+                            <h4 class="card-title">Pelaporan Mudah</h4>
+                            <p class="card-text" style="color: var(--text-gray);">
+                                Laporkan sampah liar dengan mudah melalui foto, lokasi, dan deskripsi detail.
+                            </p>
+                            <a href="{{ auth()->check() ? route('reports.create') : route('login') }}" class="btn btn-outline-primary btn-sm mt-3">
+                                <i class="bi bi-arrow-right"></i> Mulai Laporan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Tracking -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div style="font-size: 48px; color: var(--primary-green); margin-bottom: 16px;">
+                                <i class="bi bi-diagram-3"></i>
+                            </div>
+                            <h4 class="card-title">Pelacakan Real-time</h4>
+                            <p class="card-text" style="color: var(--text-gray);">
+                                Pantau status laporan Anda dari pelaporan hingga penanganan selesai.
+                            </p>
+                            <a href="{{ auth()->check() && !auth()->user()->isAdmin() ? route('reports.index') : route('login') }}" class="btn btn-outline-primary btn-sm mt-3">
+                                <i class="bi bi-arrow-right"></i> Lihat Laporan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Jadwal -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div style="font-size: 48px; color: var(--primary-green); margin-bottom: 16px;">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <h4 class="card-title">Jadwal Pengangkutan</h4>
+                            <p class="card-text" style="color: var(--text-gray);">
+                                Ketahui jadwal pengangkutan sampah di area Anda melalui kalender interaktif.
+                            </p>
+                            <a href="{{ auth()->check() && !auth()->user()->isAdmin() ? route('schedules.index') : route('login') }}" class="btn btn-outline-primary btn-sm mt-3">
+                                <i class="bi bi-arrow-right"></i> Lihat Jadwal
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTIK PLATFORM -->
+    <section class="section bg-light" style="background-color: var(--background-light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dampak SIBERSIH</h2>
+                <p>Kontribusi nyata dari komunitas pengguna SIBERSIH untuk lingkungan yang lebih bersih</p>
+            </div>
+
+            <div class="row text-center">
+                <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="card bg-light-green border-0">
+                        <div class="card-body py-5">
+                            <h3 style="font-size: 40px; font-weight: 700; color: var(--primary-green); margin-bottom: 12px;">
+                                {{ \App\Models\Report::count() ?: 0 }}
+                            </h3>
+                            <p style="color: var(--text-dark); font-weight: 500; margin-bottom: 0;">
+                                Total Laporan
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="card bg-light-green border-0">
+                        <div class="card-body py-5">
+                            <h3 style="font-size: 40px; font-weight: 700; color: var(--primary-green); margin-bottom: 12px;">
+                                {{ \App\Models\Report::where('status', 'completed')->count() ?: 0 }}
+                            </h3>
+                            <p style="color: var(--text-dark); font-weight: 500; margin-bottom: 0;">
+                                Laporan Selesai
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
+                    <div class="card bg-light-green border-0">
+                        <div class="card-body py-5">
+                            <h3 style="font-size: 40px; font-weight: 700; color: var(--primary-green); margin-bottom: 12px;">
+                                {{ \App\Models\User::where('role', 'user')->count() ?: 0 }}
+                            </h3>
+                            <p style="color: var(--text-dark); font-weight: 500; margin-bottom: 0;">
+                                Pengguna Aktif
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-light-green border-0">
+                        <div class="card-body py-5">
+                            <h3 style="font-size: 40px; font-weight: 700; color: var(--primary-green); margin-bottom: 12px;">
+                                {{ \App\Models\Schedule::count() ?: 0 }}
+                            </h3>
+                            <p style="color: var(--text-dark); font-weight: 500; margin-bottom: 0;">
+                                Jadwal Terjadwal
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KATEGORI SAMPAH -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Jenis Sampah</h2>
+                <p>Laporkan berbagai jenis sampah yang Anda temukan di lingkungan sekitar</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Organic -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div style="font-size: 56px; margin-bottom: 16px;">🍂</div>
+                            <h5 class="card-title">Sampah Organik</h5>
+                            <p class="card-text small text-muted">
+                                Sisa makanan, daun, ranting, dan bahan biodegradable lainnya
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inorganic -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div style="font-size: 56px; margin-bottom: 16px;">♻️</div>
+                            <h5 class="card-title">Sampah Anorganik</h5>
+                            <p class="card-text small text-muted">
+                                Plastik, kertas, logam, kaca, dan material non-biodegradable
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hazardous -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div style="font-size: 56px; margin-bottom: 16px;">⚠️</div>
+                            <h5 class="card-title">Sampah Berbahaya</h5>
+                            <p class="card-text small text-muted">
+                                Baterai bekas, limbah kimia, elektronik, dan material berbahaya
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <div style="font-size: 56px; margin-bottom: 16px;">📦</div>
+                            <h5 class="card-title">Sampah Lainnya</h5>
+                            <p class="card-text small text-muted">
+                                Jenis sampah lainnya yang tidak termasuk kategori di atas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: white; margin-left: -12px; margin-right: -12px; margin-bottom: -60px; padding-top: 80px; padding-bottom: 80px;">
+        <div class="container text-center">
+            <h2 style="color: white; margin-bottom: 24px;">Siap Berkontribusi untuk Kota Bersih?</h2>
+            <p style="font-size: 18px; margin-bottom: 32px; opacity: 0.95; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Bergabunglah dengan ribuan pengguna SIBERSIH dalam gerakan bersama menjaga kebersihan lingkungan kota.
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                @auth
+                    <a href="{{ route('reports.create') }}" class="btn btn-light btn-lg" style="font-weight: 600;">
+                        <i class="bi bi-plus-circle"></i> Buat Laporan Sekarang
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-light btn-lg" style="font-weight: 600;">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                    <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg" style="font-weight: 600;">
+                        <i class="bi bi-person-plus"></i> Daftar Gratis
+                    </a>
+                @endauth
+            </div>
+        </div>
+    </section>
+@endsection
+@extends('layouts.app')
+
 @section('title', 'Home')
 
 @section('content')

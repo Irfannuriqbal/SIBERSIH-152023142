@@ -1,0 +1,95 @@
+{{-- Logo SIBERSIH - Horizontal Version (untuk Navbar/Header) --}}
+<svg viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg" class="sibersih-logo-horizontal">
+    <defs>
+        <style>
+            .sibersih-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700; font-size: 24px; }
+            .sibersih-tag { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 8px; font-weight: 500; letter-spacing: 1px; }
+        </style>
+    </defs>
+    
+    <!-- Icon Circle Background -->
+    <circle cx="25" cy="30" r="22" fill="#10B981" opacity="0.1"/>
+    
+    <!-- Leaf Icon (top) -->
+    <path d="M25 12 Q28 16 28 20 Q28 24 25 26 Q22 24 22 20 Q22 16 25 12" fill="#10B981" stroke="#059669" stroke-width="1"/>
+    <path d="M25 14 Q26 16 26 20 Q26 22 25 24 Q24 22 24 20 Q24 16 25 14" fill="#FFFFFF" opacity="0.6"/>
+    
+    <!-- Water Drop Icon (bottom) -->
+    <path d="M25 28 Q23 32 23 35 Q23 39 25 41 Q27 39 27 35 Q27 32 25 28" fill="#10B981"/>
+    <circle cx="25" cy="36" r="1.5" fill="#FFFFFF" opacity="0.4"/>
+    
+    <!-- Text: SIBERSIH -->
+    <text x="55" y="38" class="sibersih-text" fill="#374151">SIBERSIH</text>
+    
+    <!-- Tagline -->
+    <text x="55" y="53" class="sibersih-tag" fill="#10B981">SISTEM PELAPORAN SAMPAH</text>
+</svg>
+
+{{-- Logo SIBERSIH - Icon Only (untuk Favicon/Sidebar) --}}
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="sibersih-logo-icon">
+    <defs>
+        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+        </linearGradient>
+        <filter id="logoShadow">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.2"/>
+        </filter>
+    </defs>
+    
+    <!-- Main Circle Background -->
+    <circle cx="50" cy="50" r="48" fill="url(#logoGradient)" filter="url(#logoShadow)"/>
+    
+    <!-- Outer Circle Border -->
+    <circle cx="50" cy="50" r="48" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.3"/>
+    
+    <!-- Leaf Icon (top half) -->
+    <g id="leaf">
+        <path d="M50 20 Q56 30 56 40 Q56 50 50 55 Q44 50 44 40 Q44 30 50 20" fill="#FFFFFF" opacity="0.95"/>
+        <path d="M50 25 Q53 32 53 40 Q53 46 50 51 Q47 46 47 40 Q47 32 50 25" fill="#10B981" opacity="0.3"/>
+    </g>
+    
+    <!-- Water Drop Icon (bottom half) -->
+    <g id="water-drop">
+        <path d="M50 50 Q45 58 45 65 Q45 75 50 80 Q55 75 55 65 Q55 58 50 50" fill="#FFFFFF" opacity="0.95"/>
+        <ellipse cx="50" cy="67" rx="2.5" ry="3" fill="#10B981" opacity="0.3"/>
+    </g>
+    
+    <!-- Checkmark accent -->
+    <path d="M50 50 L57 58 L65 45" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+</svg>
+
+{{-- Logo SIBERSIH - Compact Horizontal (untuk Landing Page Hero) --}}
+<svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" class="sibersih-logo-full">
+    <defs>
+        <linearGradient id="fullLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+        </linearGradient>
+        <style>
+            .logo-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700; font-size: 48px; }
+            .logo-subtitle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.5px; }
+            .logo-desc { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; font-weight: 400; }
+        </style>
+    </defs>
+    
+    <!-- Main Icon Wrapper -->
+    <g id="main-icon">
+        <!-- Circle Background -->
+        <circle cx="60" cy="60" r="50" fill="url(#fullLogoGradient)" opacity="0.15"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="url(#fullLogoGradient)" stroke-width="2"/>
+        
+        <!-- Leaf (top) -->
+        <path d="M60 30 Q68 40 68 52 Q68 64 60 72 Q52 64 52 52 Q52 40 60 30" fill="url(#fullLogoGradient)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M60 35 Q64 42 64 52 Q64 60 60 67 Q56 60 56 52 Q56 42 60 35" fill="#FFFFFF" opacity="0.4"/>
+        
+        <!-- Water Drop (bottom) -->
+        <path d="M60 70 Q54 80 54 88 Q54 100 60 106 Q66 100 66 88 Q66 80 60 70" fill="url(#fullLogoGradient)"/>
+        <ellipse cx="60" cy="90" rx="3" ry="4" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+    
+    <!-- Text Content -->
+    <text x="140" y="65" class="logo-title" fill="#374151">SIBERSIH</text>
+    <text x="140" y="85" class="logo-subtitle" fill="#10B981">SISTEM PELAPORAN SAMPAH</text>
+    <text x="140" y="103" class="logo-desc" fill="#9CA3AF">Untuk Kota Bersih dan Tertata</text>
+</svg>
