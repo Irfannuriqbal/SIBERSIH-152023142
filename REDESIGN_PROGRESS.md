@@ -5,48 +5,50 @@
 ### File yang Dibuat/Diubah:
 
 1. **STYLE_GUIDE.md** ✅
-   - Palet warna profesional (hijau, putih, abu-abu)
-   - Typography guidelines
-   - Spacing system
-   - Component standards
-   - Status badges (pending, processing, completed, rejected)
-   - Responsive design rules
+    - Palet warna profesional (hijau, putih, abu-abu)
+    - Typography guidelines
+    - Spacing system
+    - Component standards
+    - Status badges (pending, processing, completed, rejected)
+    - Responsive design rules
 
 2. **resources/views/layouts/app.blade.php** ✅
-   - Migrasi dari Tailwind ke Bootstrap 5 CDN
-   - Custom CSS profesional dengan :root variables
-   - Navbar sticky dengan mobile toggle
-   - Footer comprehensive
-   - Alert/notification system
-   - Form styling yang bersih
-   - Table styling profesional
-   - Responsive breakpoints
+    - Migrasi dari Tailwind ke Bootstrap 5 CDN
+    - Custom CSS profesional dengan :root variables
+    - Navbar sticky dengan mobile toggle
+    - Footer comprehensive
+    - Alert/notification system
+    - Form styling yang bersih
+    - Table styling profesional
+    - Responsive breakpoints
 
 3. **resources/views/welcome.blade.php** ✅
-   - Hero section dengan gradient hijau
-   - Feature cards (3 kolom)
-   - Statistics section dengan data real
-   - Kategori sampah (4 jenis)
-   - CTA section
-   - Responsive design
+    - Hero section dengan gradient hijau
+    - Feature cards (3 kolom)
+    - Statistics section dengan data real
+    - Kategori sampah (4 jenis)
+    - CTA section
+    - Responsive design
 
 4. **public/images/sibersih-logo.svg** ✅
-   - Versi horizontal (untuk navbar)
-   - Versi icon-only (untuk favicon/sidebar)
-   - Versi compact horizontal (untuk landing page)
-   - SVG profesional dengan gradient
-   - Leaf + Water Drop icon design
+    - Versi horizontal (untuk navbar)
+    - Versi icon-only (untuk favicon/sidebar)
+    - Versi compact horizontal (untuk landing page)
+    - SVG profesional dengan gradient
+    - Leaf + Water Drop icon design
 
 ---
 
 ## 📋 Tahap 2: Halaman Autentikasi (AKAN DIKERJAKAN)
 
 ### Yang Perlu Didesign:
+
 - [ ] **resources/views/auth/login.blade.php** - Login form profesional
 - [ ] **resources/views/auth/register.blade.php** - Register form dengan validation
 - [ ] **resources/views/auth/forgot-password.blade.php** - (Optional) Lupa password
 
 ### Design Elements:
+
 - Card-based login/register
 - Form validation dengan error messages
 - Social login buttons (optional)
@@ -57,6 +59,7 @@
 ## 🎯 Tahap 3: Dashboard User (AKAN DIKERJAKAN)
 
 ### Yang Perlu Didesign:
+
 - [ ] **resources/views/dashboard.blade.php** - User dashboard
 - [ ] Cards statistik user
 - [ ] Recent reports section
@@ -68,12 +71,14 @@
 ## 📝 Tahap 4: Halaman Laporan (AKAN DIKERJAKAN)
 
 ### Yang Perlu Didesign:
+
 - [ ] **resources/views/reports/index.blade.php** - Daftar laporan user dengan table/card view
 - [ ] **resources/views/reports/create.blade.php** - Form buat laporan baru
 - [ ] **resources/views/reports/edit.blade.php** - Form edit laporan
 - [ ] **resources/views/reports/show.blade.php** - Detail laporan
 
 ### Design Elements:
+
 - Tabel responsif dengan status badges
 - Form dengan upload foto
 - Location picker (maps)
@@ -85,6 +90,7 @@
 ## 📅 Tahap 5: Halaman Jadwal (AKAN DIKERJAKAN)
 
 ### Yang Perlu Didesign:
+
 - [ ] **resources/views/schedules/index.blade.php** - Jadwal pengangkutan
 - [ ] Calendar view
 - [ ] List view
@@ -95,6 +101,7 @@
 ## 🔧 Tahap 6: Dashboard Admin (AKAN DIKERJAKAN)
 
 ### Yang Perlu Didesign:
+
 - [ ] **resources/views/admin/dashboard.blade.php** - Admin dashboard
 - [ ] Statistics cards
 - [ ] Charts & graphs
@@ -102,6 +109,7 @@
 - [ ] Quick actions
 
 ### Sub-pages:
+
 - [ ] **resources/views/admin/reports/index.blade.php** - Manage reports
 - [ ] **resources/views/admin/reports/show.blade.php** - Report detail & action
 - [ ] **resources/views/admin/schedules/index.blade.php** - Manage schedules
@@ -113,6 +121,7 @@
 ## 🎨 Tahap 7: Components & Utilities (AKAN DIKERJAKAN)
 
 ### Components untuk dibuat:
+
 - [ ] Badge status reusable component
 - [ ] Card template
 - [ ] Button variants
@@ -149,15 +158,18 @@
 **Completion: 15%**
 
 ✅ Selesai:
+
 - Style guide
 - Layout utama
 - Homepage
 - Logo
 
 🟡 Dalam Proses:
+
 - (None)
 
 ⏳ Todo:
+
 - Auth pages
 - User dashboard
 - Report pages

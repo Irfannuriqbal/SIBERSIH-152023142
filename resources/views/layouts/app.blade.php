@@ -153,6 +153,11 @@
             font-weight: 600;
         }
 
+        /* Dashboard Cards */
+        .bg-light-green {
+            background-color: var(--light-green) !important;
+        }
+
         /* STATUS BADGES */
         .badge {
             padding: 6px 12px;
