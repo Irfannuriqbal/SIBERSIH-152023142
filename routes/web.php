@@ -22,6 +22,20 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+// ===== AUTH ROUTES (Laravel Built-in) =====
+Route::middleware('guest')->group(function () {
+    // Login routes
+    Route::get('/login', [\App\Http\Controllers\Auth\AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [\App\Http\Controllers\Auth\AuthController::class, 'login']);
+
+    // Register routes
+    Route::get('/register', [\App\Http\Controllers\Auth\AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [\App\Http\Controllers\Auth\AuthController::class, 'register']);
+});
+
+// Logout
+Route::post('/logout', [\App\Http\Controllers\Auth\AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
 // ===== USER ROUTES (Harus login) =====
 Route::middleware('auth')->group(function () {
 

@@ -1,3 +1,358 @@
+@extends('layouts.app')
+
+@section('title', 'Home')
+
+@section('content')
+    <!-- Hero Section -->
+    <div style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); color: white; padding: 80px 0; text-align: center; margin-bottom: 0;">
+        <div class="container">
+            <h1 style="font-size: 3.5rem; font-weight: bold; margin-bottom: 20px;">
+                <i class="bi bi-recycle" style="color: #fff; font-size: 3.5rem;"></i>
+                <br>
+                SIBERSIH
+            </h1>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; opacity: 0.95;">
+                Sistem Pelaporan Sampah untuk Mengawasi dan Menjaga Kebersihan Kota
+            </p>
+            @auth
+                <a href="{{ route('reports.create') }}" class="btn btn-light btn-lg" style="margin-right: 10px;">
+                    <i class="bi bi-plus-circle"></i> Buat Laporan
+                </a>
+                <a href="{{ route('reports.index') }}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-file-text"></i> Lihat Laporan Saya
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="btn btn-light btn-lg" style="margin-right: 10px;">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-person-plus"></i> Daftar
+                </a>
+            @endauth
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div style="padding: 60px 0; background-color: #f8f9fa;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 20px;">Fitur Utama</h2>
+                <p style="font-size: 1.1rem; color: #666;">SIBERSIH menyediakan solusi lengkap untuk pelaporan dan manajemen sampah</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Feature 1 -->
+                <div class="col-md-4">
+                    <div class="card h-100" style="border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 10px;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-camera-fill" style="font-size: 3rem; color: #2ecc71; margin-bottom: 20px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold; margin-bottom: 15px;">Laporkan Sampah</h5>
+                            <p class="card-text" style="color: #666;">
+                                Ambil foto dan laporkan sampah yang Anda temukan dengan mudah melalui aplikasi SIBERSIH.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="col-md-4">
+                    <div class="card h-100" style="border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 10px;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-graph-up-arrow" style="font-size: 3rem; color: #2ecc71; margin-bottom: 20px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold; margin-bottom: 15px;">Tracking Real-time</h5>
+                            <p class="card-text" style="color: #666;">
+                                Pantau status laporan sampah Anda secara real-time dan lihat progress penanganan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="col-md-4">
+                    <div class="card h-100" style="border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 10px;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-calendar-event" style="font-size: 3rem; color: #2ecc71; margin-bottom: 20px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold; margin-bottom: 15px;">Jadwal Penjemputan</h5>
+                            <p class="card-text" style="color: #666;">
+                                Lihat jadwal penjemputan sampah di area sekitar Anda dan siapkan sampah tepat waktu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div style="padding: 60px 0; background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); color: white;">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <h3 style="font-size: 2.5rem; font-weight: bold;">{{ \App\Models\Report::count() }}</h3>
+                    <p style="font-size: 1rem; opacity: 0.9;">Laporan Dibuat</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-size: 2.5rem; font-weight: bold;">{{ \App\Models\Report::where('status', 'processed')->count() }}</h3>
+                    <p style="font-size: 1rem; opacity: 0.9;">Laporan Selesai</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-size: 2.5rem; font-weight: bold;">{{ \App\Models\User::where('role', 'user')->count() }}</h3>
+                    <p style="font-size: 1rem; opacity: 0.9;">Pengguna Aktif</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-size: 2.5rem; font-weight: bold;">{{ \App\Models\Schedule::count() }}</h3>
+                    <p style="font-size: 1rem; opacity: 0.9;">Jadwal Penjemputan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori Section -->
+    <div style="padding: 60px 0; background-color: #f8f9fa;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 20px;">Kategori Sampah</h2>
+                <p style="font-size: 1.1rem; color: #666;">Kami mengelompokkan sampah dalam 4 kategori utama</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card text-center h-100" style="border: 2px solid #27ae60; border-radius: 10px;">
+                        <div class="card-body">
+                            <i class="bi bi-leaf-fill" style="font-size: 2.5rem; color: #27ae60; margin-bottom: 15px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold;">Sampah Organik</h5>
+                            <p class="card-text text-muted" style="font-size: 0.9rem;">Sisa makanan, daun, ranting</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card text-center h-100" style="border: 2px solid #3498db; border-radius: 10px;">
+                        <div class="card-body">
+                            <i class="bi bi-bag-fill" style="font-size: 2.5rem; color: #3498db; margin-bottom: 15px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold;">Sampah Anorganik</h5>
+                            <p class="card-text text-muted" style="font-size: 0.9rem;">Plastik, kertas, logam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card text-center h-100" style="border: 2px solid #e74c3c; border-radius: 10px;">
+                        <div class="card-body">
+                            <i class="bi bi-exclamation-triangle-fill" style="font-size: 2.5rem; color: #e74c3c; margin-bottom: 15px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold;">Sampah Berbahaya</h5>
+                            <p class="card-text text-muted" style="font-size: 0.9rem;">Baterai, bahan kimia, elektronik</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card text-center h-100" style="border: 2px solid #f39c12; border-radius: 10px;">
+                        <div class="card-body">
+                            <i class="bi bi-question-circle-fill" style="font-size: 2.5rem; color: #f39c12; margin-bottom: 15px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold;">Lainnya</h5>
+                            <p class="card-text text-muted" style="font-size: 0.9rem;">Sampah khusus lainnya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div style="padding: 60px 0; text-align: center; background-color: white;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 20px;">Mari Jaga Kebersihan Kota Bersama</h2>
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 30px;">
+                Setiap laporan yang Anda buat membantu menciptakan kota yang lebih bersih dan sehat
+            </p>
+            @guest
+                <a href="{{ route('register') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-person-plus"></i> Daftar Sekarang dan Mulai Berkontribusi
+                </a>
+            @endguest
+        </div>
+    </div>
+@endsection
+@extends('layouts.app')
+
+@section('title', 'Home')
+
+@section('content')
+    <!-- Hero Section -->
+    <div class="hero-section" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); color: white; padding: 80px 0; text-align: center; margin-bottom: 0;">
+        <div class="container">
+            <h1 style="font-size: 3.5rem; font-weight: bold; margin-bottom: 20px;">
+                <i class="bi bi-recycle" style="color: #fff; font-size: 3.5rem;"></i>
+                <br>
+                SIBERSIH
+            </h1>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; opacity: 0.95;">
+                Sistem Pelaporan Sampah untuk Mengawasi dan Menjaga Kebersihan Kota
+            </p>
+            @auth
+                <a href="{{ route('reports.create') }}" class="btn btn-light btn-lg" style="margin-right: 10px;">
+                    <i class="bi bi-plus-circle"></i> Buat Laporan
+                </a>
+                <a href="{{ route('reports.index') }}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-file-text"></i> Lihat Laporan Saya
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="btn btn-light btn-lg" style="margin-right: 10px;">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-person-plus"></i> Daftar
+                </a>
+            @endauth
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div style="padding: 60px 0; background-color: #f8f9fa;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 20px;">Fitur Utama</h2>
+                <p style="font-size: 1.1rem; color: #666;">SIBERSIH menyediakan solusi lengkap untuk pelaporan dan manajemen sampah</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Feature 1 -->
+                <div class="col-md-4">
+                    <div class="card h-100" style="border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 10px;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-camera-fill" style="font-size: 3rem; color: #2ecc71; margin-bottom: 20px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold; margin-bottom: 15px;">Laporkan Sampah</h5>
+                            <p class="card-text" style="color: #666;">
+                                Ambil foto dan laporkan sampah yang Anda temukan dengan mudah melalui aplikasi SIBERSIH.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="col-md-4">
+                    <div class="card h-100" style="border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 10px;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-graph-up-arrow" style="font-size: 3rem; color: #2ecc71; margin-bottom: 20px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold; margin-bottom: 15px;">Tracking Real-time</h5>
+                            <p class="card-text" style="color: #666;">
+                                Pantau status laporan sampah Anda secara real-time dan lihat progress penanganan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="col-md-4">
+                    <div class="card h-100" style="border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 10px;">
+                        <div class="card-body text-center">
+                            <i class="bi bi-calendar-event" style="font-size: 3rem; color: #2ecc71; margin-bottom: 20px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold; margin-bottom: 15px;">Jadwal Penjemputan</h5>
+                            <p class="card-text" style="color: #666;">
+                                Lihat jadwal penjemputan sampah di area sekitar Anda dan siapkan sampah tepat waktu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div style="padding: 60px 0; background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); color: white;">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <h3 style="font-size: 2.5rem; font-weight: bold;">{{ \App\Models\Report::count() }}</h3>
+                    <p style="font-size: 1rem; opacity: 0.9;">Laporan Dibuat</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-size: 2.5rem; font-weight: bold;">{{ \App\Models\Report::where('status', 'processed')->count() }}</h3>
+                    <p style="font-size: 1rem; opacity: 0.9;">Laporan Selesai</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-size: 2.5rem; font-weight: bold;">{{ \App\Models\User::where('role', 'user')->count() }}</h3>
+                    <p style="font-size: 1rem; opacity: 0.9;">Pengguna Aktif</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 style="font-size: 2.5rem; font-weight: bold;">{{ \App\Models\Schedule::count() }}</h3>
+                    <p style="font-size: 1rem; opacity: 0.9;">Jadwal Penjemputan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kategori Section -->
+    <div style="padding: 60px 0; background-color: #f8f9fa;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 20px;">Kategori Sampah</h2>
+                <p style="font-size: 1.1rem; color: #666;">Kami mengelompokkan sampah dalam 4 kategori utama</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card text-center h-100" style="border: 2px solid #27ae60; border-radius: 10px;">
+                        <div class="card-body">
+                            <i class="bi bi-leaf-fill" style="font-size: 2.5rem; color: #27ae60; margin-bottom: 15px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold;">Sampah Organik</h5>
+                            <p class="card-text text-muted" style="font-size: 0.9rem;">Sisa makanan, daun, ranting</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card text-center h-100" style="border: 2px solid #3498db; border-radius: 10px;">
+                        <div class="card-body">
+                            <i class="bi bi-bag-fill" style="font-size: 2.5rem; color: #3498db; margin-bottom: 15px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold;">Sampah Anorganik</h5>
+                            <p class="card-text text-muted" style="font-size: 0.9rem;">Plastik, kertas, logam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card text-center h-100" style="border: 2px solid #e74c3c; border-radius: 10px;">
+                        <div class="card-body">
+                            <i class="bi bi-exclamation-triangle-fill" style="font-size: 2.5rem; color: #e74c3c; margin-bottom: 15px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold;">Sampah Berbahaya</h5>
+                            <p class="card-text text-muted" style="font-size: 0.9rem;">Baterai, bahan kimia, elektronik</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card text-center h-100" style="border: 2px solid #f39c12; border-radius: 10px;">
+                        <div class="card-body">
+                            <i class="bi bi-question-circle-fill" style="font-size: 2.5rem; color: #f39c12; margin-bottom: 15px; display: block;"></i>
+                            <h5 class="card-title" style="font-weight: bold;">Lainnya</h5>
+                            <p class="card-text text-muted" style="font-size: 0.9rem;">Sampah khusus lainnya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div style="padding: 60px 0; text-align: center; background-color: white;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 20px;">Mari Jaga Kebersihan Kota Bersama</h2>
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 30px;">
+                Setiap laporan yang Anda buat membantu menciptakan kota yang lebih bersih dan sehat
+            </p>
+            @guest
+                <a href="{{ route('register') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-person-plus"></i> Daftar Sekarang dan Mulai Berkontribusi
+                </a>
+            @endguest
+        </div>
+    </div>
+@endsection
+
+<!-- ORIGINAL LARAVEL WELCOME BELOW (ARCHIVED) -->
+<!-- 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
