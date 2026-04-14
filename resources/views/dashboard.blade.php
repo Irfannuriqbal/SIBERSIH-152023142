@@ -47,7 +47,7 @@
                             <i class="bi bi-clock"></i> Menunggu
                         </p>
                         <h2 style="font-size: 36px; font-weight: 700; color: #FBBF24; margin-bottom: 4px;">
-                            {{ auth()->user()->reports()->where('status', 'pending')->count() }}
+                            {{ auth()->user()->reports()->whereIn('status', ['pending', 'menunggu'])->count() }}
                         </h2>
                         <p style="color: #92400E; font-size: 13px; margin-bottom: 0;">
                             Belum diproses
@@ -69,7 +69,7 @@
                             <i class="bi bi-gear"></i> Diproses
                         </p>
                         <h2 style="font-size: 36px; font-weight: 700; color: #3B82F6; margin-bottom: 4px;">
-                            {{ auth()->user()->reports()->where('status', 'processing')->count() }}
+                            {{ auth()->user()->reports()->whereIn('status', ['processing', 'in_progress', 'diproses'])->count() }}
                         </h2>
                         <p style="color: #1E40AF; font-size: 13px; margin-bottom: 0;">
                             Dalam penanganan
@@ -91,7 +91,7 @@
                             <i class="bi bi-check"></i> Selesai
                         </p>
                         <h2 style="font-size: 36px; font-weight: 700; color: var(--primary-green); margin-bottom: 4px;">
-                            {{ auth()->user()->reports()->where('status', 'completed')->count() }}
+                            {{ auth()->user()->reports()->whereIn('status', ['completed', 'processed', 'selesai'])->count() }}
                         </h2>
                         <p style="color: #065F46; font-size: 13px; margin-bottom: 0;">
                             Sudah ditangani
@@ -168,11 +168,11 @@
                             {{ $report->created_at->format('d M Y') }}
                         </td>
                         <td>
-                            @if($report->status === 'pending')
+                            @if(in_array($report->status, ['pending', 'menunggu']))
                                 <span class="badge badge-pending">Menunggu</span>
-                            @elseif($report->status === 'processing')
+                            @elseif(in_array($report->status, ['processing', 'in_progress', 'diproses']))
                                 <span class="badge badge-processing">Diproses</span>
-                            @elseif($report->status === 'completed')
+                            @elseif(in_array($report->status, ['completed', 'processed', 'selesai']))
                                 <span class="badge badge-completed">Selesai</span>
                             @else
                                 <span class="badge badge-rejected">Ditolak</span>

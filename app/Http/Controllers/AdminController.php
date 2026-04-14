@@ -37,9 +37,9 @@ class AdminController extends Controller
         $allReports = Report::orderBy('created_at', 'desc')->get();
 
         // Hitung laporan per status
-        $waitingCount = Report::byStatus('menunggu')->count();
-        $processCount = Report::byStatus('diproses')->count();
-        $finishCount = Report::byStatus('selesai')->count();
+        $waitingCount = Report::byStatus(Report::STATUS_WAITING)->count();
+        $processCount = Report::byStatus(Report::STATUS_PROCESSING)->count();
+        $finishCount = Report::byStatus(Report::STATUS_FINISHED)->count();
 
         return view('admin.dashboard', compact(
             'allReports',
@@ -64,12 +64,12 @@ class AdminController extends Controller
     {
         // VALIDASI
         $validated = $request->validate([
-            'status' => 'required|in:menunggu,diproses,selesai',
+            'status' => 'required|in:menunggu,diproses,selesai,ditolak,pending,processing,in_progress,completed,processed,rejected',
         ]);
 
         // UPDATE STATUS
         $report->update([
-            'status' => $validated['status']
+            'status' => Report::normalizeStatus($validated['status'])
         ]);
 
         return back()->with('success', 'Status laporan berhasil diperbarui!');

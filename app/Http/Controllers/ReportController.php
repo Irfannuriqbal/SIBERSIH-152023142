@@ -25,6 +25,19 @@ class ReportController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
+
+        // ReportController hanya untuk user biasa.
+        // Admin diarahkan ke panel admin untuk verifikasi/ACC laporan.
+        $this->middleware(function ($request, $next) {
+            $currentUser = Auth::user();
+
+            if ($currentUser?->role === 'admin') {
+                return redirect()->route('admin.dashboard')
+                    ->with('error', 'Akun admin digunakan untuk verifikasi laporan, bukan membuat laporan baru.');
+            }
+
+            return $next($request);
+        });
     }
 
     /**
@@ -35,8 +48,21 @@ class ReportController extends Controller
      */
     public function index()
     {
-        // Ambil laporan milik user yang login saja
-        $reports = Report::byUser(Auth::id())->orderBy('created_at', 'desc')->get();
+        $reportsQuery = Report::byUser(Auth::id())->orderBy('created_at', 'desc');
+
+        if ($search = request('search')) {
+            $reportsQuery->where('location', 'like', '%' . $search . '%');
+        }
+
+        if ($category = request('category')) {
+            $reportsQuery->where('category', $category);
+        }
+
+        if ($status = request('status')) {
+            $reportsQuery->byStatus($status);
+        }
+
+        $reports = $reportsQuery->get();
 
         return view('reports.index', compact('reports'));
     }
@@ -69,6 +95,9 @@ class ReportController extends Controller
             'description' => 'required|string',
             'location' => 'required|string|max:255',
             'photo' => 'nullable|image|max:2048', // Gambar max 2MB
+        ], [
+            'title.required' => 'Judul laporan wajib diisi.',
+            'title.max' => 'Judul laporan maksimal 255 karakter.',
         ]);
 
         // HANDLE UPLOAD FOTO
@@ -96,7 +125,9 @@ class ReportController extends Controller
     public function show(Report $report)
     {
         // Ensure user hanya bisa lihat laporan miliknya
-        if ($report->user_id !== Auth::id() && !Auth::user()->isAdmin()) {
+        $currentUser = Auth::user();
+
+        if ($report->user_id !== Auth::id() && $currentUser?->role !== 'admin') {
             abort(403);
         }
 
@@ -137,6 +168,9 @@ class ReportController extends Controller
             'description' => 'required|string',
             'location' => 'required|string|max:255',
             'photo' => 'nullable|image|max:2048',
+        ], [
+            'title.required' => 'Judul laporan wajib diisi.',
+            'title.max' => 'Judul laporan maksimal 255 karakter.',
         ]);
 
         // HANDLE FOTO BARU

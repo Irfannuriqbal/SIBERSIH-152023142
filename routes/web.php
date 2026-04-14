@@ -63,6 +63,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     // --- ADMIN DASHBOARD ---
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/reports', [AdminController::class, 'dashboard'])->name('admin.reports.index');
 
     // --- MANAGE LAPORAN (Admin bisa update status + delete) ---
     Route::put('/reports/{report}/status', [AdminController::class, 'updateReportStatus'])->name('admin.reports.updateStatus');

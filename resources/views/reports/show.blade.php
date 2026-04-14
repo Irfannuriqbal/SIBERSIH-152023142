@@ -24,11 +24,11 @@
             </p>
         </div>
         <div style="text-align: right;">
-            @if($report->status === 'pending')
+            @if(in_array($report->status, ['pending', 'menunggu']))
                 <span class="badge badge-pending" style="font-size: 14px; padding: 8px 12px;">Menunggu</span>
-            @elseif($report->status === 'processing')
+            @elseif(in_array($report->status, ['processing', 'in_progress', 'diproses']))
                 <span class="badge badge-processing" style="font-size: 14px; padding: 8px 12px;">Diproses</span>
-            @elseif($report->status === 'completed')
+            @elseif(in_array($report->status, ['completed', 'processed', 'selesai']))
                 <span class="badge badge-completed" style="font-size: 14px; padding: 8px 12px;">Selesai</span>
             @else
                 <span class="badge badge-rejected" style="font-size: 14px; padding: 8px 12px;">Ditolak</span>
@@ -138,17 +138,17 @@
                     Status Laporan
                 </h6>
                 
-                @if($report->status === 'pending')
+                @if(in_array($report->status, ['pending', 'menunggu']))
                     <div style="padding: 16px; background-color: #FEF3C7; border-left: 4px solid #FBBF24; border-radius: 6px; margin-bottom: 12px;">
                         <p style="color: #92400E; font-weight: 600; margin-bottom: 4px;">⏳ Menunggu Diproses</p>
                         <p style="color: #92400E; font-size: 13px; margin-bottom: 0;">Laporan Anda sedang menunggu untuk diverifikasi dan diproses oleh admin.</p>
                     </div>
-                @elseif($report->status === 'processing')
+                @elseif(in_array($report->status, ['processing', 'in_progress', 'diproses']))
                     <div style="padding: 16px; background-color: #DBEAFE; border-left: 4px solid #3B82F6; border-radius: 6px; margin-bottom: 12px;">
                         <p style="color: #1E40AF; font-weight: 600; margin-bottom: 4px;">🔄 Sedang Diproses</p>
                         <p style="color: #1E40AF; font-size: 13px; margin-bottom: 0;">Petugas sedang menangani laporan Anda. Sampah akan segera dibersihkan.</p>
                     </div>
-                @elseif($report->status === 'completed')
+                @elseif(in_array($report->status, ['completed', 'processed', 'selesai']))
                     <div style="padding: 16px; background-color: #D1FAE5; border-left: 4px solid var(--primary-green); border-radius: 6px; margin-bottom: 12px;">
                         <p style="color: #065F46; font-weight: 600; margin-bottom: 4px;">✅ Selesai Ditangani</p>
                         <p style="color: #065F46; font-size: 13px; margin-bottom: 0;">Terima kasih! Sampah liar telah berhasil dibersihkan.</p>
@@ -178,11 +178,11 @@
                 <div style="padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border-light);">
                     <p style="color: var(--text-gray); font-size: 12px; margin-bottom: 4px;">Status</p>
                     <p style="margin-bottom: 0;">
-                        @if($report->status === 'pending')
+                        @if(in_array($report->status, ['pending', 'menunggu']))
                             <span class="badge badge-pending">Menunggu</span>
-                        @elseif($report->status === 'processing')
+                        @elseif(in_array($report->status, ['processing', 'in_progress', 'diproses']))
                             <span class="badge badge-processing">Diproses</span>
-                        @elseif($report->status === 'completed')
+                        @elseif(in_array($report->status, ['completed', 'processed', 'selesai']))
                             <span class="badge badge-completed">Selesai</span>
                         @else
                             <span class="badge badge-rejected">Ditolak</span>

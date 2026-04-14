@@ -42,10 +42,10 @@
                 <label class="form-label">📊 Status</label>
                 <select name="status" class="form-select">
                     <option value="">-- Semua --</option>
-                    <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Menunggu</option>
-                    <option value="processing" {{ request('status') == 'processing' ? 'selected' : '' }}>Diproses</option>
-                    <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Selesai</option>
-                    <option value="rejected" {{ request('status') == 'rejected' ? 'selected' : '' }}>Ditolak</option>
+                    <option value="menunggu" {{ in_array(request('status'), ['pending', 'menunggu']) ? 'selected' : '' }}>Menunggu</option>
+                    <option value="diproses" {{ in_array(request('status'), ['processing', 'in_progress', 'diproses']) ? 'selected' : '' }}>Diproses</option>
+                    <option value="selesai" {{ in_array(request('status'), ['completed', 'processed', 'selesai']) ? 'selected' : '' }}>Selesai</option>
+                    <option value="ditolak" {{ in_array(request('status'), ['rejected', 'ditolak']) ? 'selected' : '' }}>Ditolak</option>
                 </select>
             </div>
             <div class="col-md-2 d-flex align-items-end">
@@ -67,17 +67,17 @@
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
                             <p style="color: rgba(255,255,255,0.9); font-size: 12px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
-                                <i class="bi bi-file-earmark"></i> Laporan #{$report->id}
+                                <i class="bi bi-file-earmark"></i> Laporan #{{ $report->id }}
                             </p>
                             <h6 style="color: #FFFFFF; margin-bottom: 0; font-weight: 600;">
                                 {{ ucfirst(str_replace('_', ' ', $report->category)) }}
                             </h6>
                         </div>
-                        @if($report->status === 'pending')
+                        @if(in_array($report->status, ['pending', 'menunggu']))
                             <span class="badge badge-pending">Menunggu</span>
-                        @elseif($report->status === 'processing')
+                        @elseif(in_array($report->status, ['processing', 'in_progress', 'diproses']))
                             <span class="badge badge-processing">Diproses</span>
-                        @elseif($report->status === 'completed')
+                        @elseif(in_array($report->status, ['completed', 'processed', 'selesai']))
                             <span class="badge badge-completed">Selesai</span>
                         @else
                             <span class="badge badge-rejected">Ditolak</span>
@@ -120,13 +120,13 @@
                 <!-- Action Buttons -->
                 <div class="card-footer" style="background-color: var(--background-light); border-top: 1px solid var(--border-light); padding: 12px 16px;">
                     <div class="d-flex gap-2 justify-content-between">
-                        <a href="{{ route('reports.show', $report) }}" class="btn btn-sm btn-outline-primary flex-grow-1">
+                        <a href="{{ route('reports.show', $report) }}" class="btn btn-sm btn-outline-primary flex-fill">
                             <i class="bi bi-eye"></i> Lihat
                         </a>
-                        <a href="{{ route('reports.edit', $report) }}" class="btn btn-sm btn-outline-primary flex-grow-1">
+                        <a href="{{ route('reports.edit', $report) }}" class="btn btn-sm btn-outline-primary flex-fill">
                             <i class="bi bi-pencil"></i> Edit
                         </a>
-                        <button type="button" class="btn btn-sm btn-outline-danger flex-grow-1" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $report->id }}">
+                        <button type="button" class="btn btn-sm btn-outline-danger flex-fill" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $report->id }}">
                             <i class="bi bi-trash"></i> Hapus
                         </button>
                     </div>

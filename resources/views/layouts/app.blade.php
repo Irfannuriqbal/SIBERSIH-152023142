@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.name', 'SIBERSIH') }} - @yield('title')</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Bootstrap 5.3 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -17,6 +21,7 @@
             --primary-green: #10B981;
             --primary-dark: #059669;
             --light-green: #D1FAE5;
+            --primary-blue: #2563EB;
             --text-dark: #374151;
             --text-gray: #9CA3AF;
             --border-light: #E5E7EB;
@@ -24,7 +29,7 @@
         }
 
         * {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
         html, body {
@@ -34,37 +39,77 @@
         body {
             background-color: #FFFFFF;
             color: var(--text-dark);
-            display: flex;
-            flex-direction: column;
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.6;
         }
 
         main {
-            flex: 1;
-            min-height: 100vh;
-            padding-top: 20px;
-            padding-bottom: 60px;
+            min-height: calc(100vh - 72px);
+            padding: 24px 0 56px;
         }
 
         /* NAVBAR STYLES */
         .navbar {
             background-color: #FFFFFF;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
             height: 72px;
-            padding: 0.75rem 0;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid rgba(229, 231, 235, 0.8);
         }
 
         .navbar-brand {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 700;
-            color: var(--primary-green) !important;
+            color: var(--primary-dark) !important;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            letter-spacing: -0.02em;
         }
 
-        .navbar-brand svg {
-            height: 32px;
-            width: 32px;
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.24);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .brand-mark i {
+            color: #FFFFFF !important;
+            font-size: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-mark .brand-accent {
+            position: absolute;
+            right: 5px;
+            bottom: 5px;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.8) !important;
+            z-index: 1;
+        }
+
+        .brand-wordmark {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: -0.03em;
         }
 
         .nav-link {
@@ -72,28 +117,40 @@
             font-weight: 500;
             font-size: 14px;
             margin: 0 4px;
-            transition: all 0.3s ease;
+            padding: 10px 14px !important;
+            border-radius: 999px;
+            transition: all 0.25s ease;
         }
 
         .nav-link:hover {
             color: var(--primary-green) !important;
+            background-color: rgba(16, 185, 129, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .nav-link.active {
+            color: var(--primary-green) !important;
+            background-color: rgba(16, 185, 129, 0.12);
+            box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.12);
         }
 
         /* PRIMARY BUTTONS */
         .btn-primary {
             background-color: var(--primary-green);
             border-color: var(--primary-green);
-            border-radius: 6px;
+            border-radius: 10px;
             padding: 10px 20px;
             font-weight: 500;
             font-size: 14px;
             transition: all 0.3s ease;
+            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.16);
         }
 
         .btn-primary:hover {
             background-color: var(--primary-dark);
             border-color: var(--primary-dark);
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+            transform: translateY(-1px);
         }
 
         .btn-primary:active, .btn-primary.active {
@@ -119,37 +176,47 @@
         .btn-outline-primary {
             color: var(--primary-green);
             border-color: var(--primary-green);
-            border-radius: 6px;
+            border-radius: 10px;
+            transition: all 0.25s ease;
         }
 
         .btn-outline-primary:hover {
             background-color: var(--light-green);
             border-color: var(--primary-green);
             color: var(--primary-green);
+            transform: translateY(-1px);
+        }
+
+        .btn,
+        .dropdown-item,
+        .card,
+        .nav-link {
+            transition: all 0.25s ease;
         }
 
         /* CARDS */
         .card {
             border: 1px solid var(--border-light);
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
             padding: 0;
         }
 
         .card:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
             border-color: var(--primary-green);
+            transform: translateY(-3px);
         }
 
         .card-body {
-            padding: 24px;
+            padding: 20px;
         }
 
         .card-header {
             background-color: var(--background-light);
             border-color: var(--border-light);
-            padding: 16px 24px;
+            padding: 20px 20px;
             font-weight: 600;
         }
 
@@ -274,8 +341,9 @@
             background-color: #1F2937;
             color: var(--text-gray);
             padding: 48px 0;
-            margin-top: auto;
             border-top: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 1;
         }
 
         footer a {
@@ -353,19 +421,38 @@
         /* DROPDOWN MENU */
         .dropdown-menu {
             border: 1px solid var(--border-light);
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+            padding: 8px;
         }
 
         .dropdown-item {
             color: var(--text-dark);
             transition: all 0.2s ease;
             font-size: 14px;
+            border-radius: 8px;
+            padding: 10px 12px;
         }
 
         .dropdown-item:hover {
             background-color: var(--light-green);
             color: var(--primary-dark);
+        }
+
+        .dropdown-item.active,
+        .dropdown-item:active {
+            background-color: rgba(16, 185, 129, 0.12);
+            color: var(--primary-dark);
+        }
+
+        .dropdown-toggle::after {
+            margin-left: 0.5rem;
+            vertical-align: 0.15em;
+        }
+
+        .page-section {
+            padding-top: 20px;
+            padding-bottom: 20px;
         }
 
         .dropdown-divider {
@@ -389,6 +476,11 @@
             .navbar {
                 height: auto;
                 padding: 0.5rem 0;
+            }
+
+            .nav-link {
+                padding: 8px 12px !important;
+                margin: 2px 0;
             }
         }
 
@@ -427,68 +519,83 @@
             align-items: center;
             justify-content: center;
         }
+
+        .brand-subtitle {
+            display: block;
+            font-size: 11px;
+            line-height: 1;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-top: 2px;
+            font-weight: 600;
+        }
     </style>
 
     @stack('head')
 </head>
 <body>
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top" style="background-color: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
         <div class="container">
             <!-- Brand -->
             <a class="navbar-brand" href="{{ route('home') }}">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3-8c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/>
-                </svg>
-                <span>SIBERSIH</span>
+                <span class="brand-mark">
+                    <i class="bi bi-trash3-fill"></i>
+                    <i class="bi bi-leaf-fill brand-accent"></i>
+                </span>
+                <span class="brand-wordmark">
+                    <span class="brand-name">SIBERSIH</span>
+                    <span class="brand-subtitle">CLEAN CITY</span>
+                </span>
             </a>
 
             <!-- Toggler for mobile -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border: none;">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <!-- Navbar Menu -->
             <div class="collapse navbar-collapse" id="navbarNav">
                 @if(auth()->check())
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto" style="gap: 8px;">
                         @if(auth()->user()->isAdmin())
                             <!-- Admin Menu -->
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('admin.dashboard') }}">
+                                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
                                     <i class="bi bi-speedometer2"></i> Dashboard
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('admin.schedules.index') }}">
+                                <a class="nav-link {{ request()->routeIs('admin.schedules.*') ? 'active' : '' }}" href="{{ route('admin.schedules.index') }}">
                                     <i class="bi bi-calendar-event"></i> Jadwal
                                 </a>
                             </li>
                         @else
                             <!-- User Menu -->
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('reports.index') }}">
+                                <a class="nav-link {{ request()->routeIs('reports.index') ? 'active' : '' }}" href="{{ route('reports.index') }}">
                                     <i class="bi bi-file-earmark-text"></i> Laporan Saya
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('reports.create') }}">
+                                <a class="nav-link {{ request()->routeIs('reports.create') ? 'active' : '' }}" href="{{ route('reports.create') }}">
                                     <i class="bi bi-plus-circle"></i> Buat Laporan
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('schedules.index') }}">
-                                    <i class="bi bi-calendar-check"></i> Jadwal Pengangkutan
+                                <a class="nav-link {{ request()->routeIs('schedules.index') ? 'active' : '' }}" href="{{ route('schedules.index') }}">
+                                    <i class="bi bi-calendar-check"></i> Jadwal
                                 </a>
                             </li>
                         @endif
 
                         <!-- User Dropdown -->
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <li class="nav-item dropdown" style="margin-left: 12px; padding-left: 12px; border-left: 1px solid #E5E7EB;">
+                            <a class="nav-link dropdown-toggle {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="bi bi-person-circle"></i> {{ auth()->user()->name }}
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown" style="border: 1px solid #E5E7EB; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
                                 <li>
                                     <a class="dropdown-item" href="{{ route('dashboard') }}">
                                         <i class="bi bi-speedometer2"></i> Dashboard Saya
@@ -508,11 +615,11 @@
                     </ul>
                 @else
                     <!-- Guest Menu -->
-                    <div class="navbar-nav ms-auto d-flex gap-2">
-                        <a class="nav-link" href="{{ route('login') }}">
-                            <i class="bi bi-box-arrow-in-right"></i> Login
+                    <div class="navbar-nav ms-auto d-flex gap-2" style="align-items: center;">
+                        <a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">
+                            <i class="bi bi-box-arrow-in-right"></i> Masuk
                         </a>
-                        <a class="btn btn-primary btn-sm" href="{{ route('register') }}">
+                        <a class="btn btn-primary btn-sm" href="{{ route('register') }}" style="font-weight: 600; border-radius: 10px; padding: 10px 16px;">
                             <i class="bi bi-person-plus"></i> Daftar
                         </a>
                     </div>
@@ -522,7 +629,7 @@
     </nav>
 
     <!-- MAIN CONTENT -->
-    <main class="py-4">
+    <main class="page-section">
         <div class="container">
             <!-- Flash Messages -->
             @if(session('success'))
@@ -577,9 +684,9 @@
             <div class="row">
                 <div class="col-md-4 mb-4 mb-md-0">
                     <h5 class="mb-3">
-                        <svg class="icon" style="color: var(--primary-green);" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3-8c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/>
-                        </svg>
+                        <span class="brand-mark" style="width: 32px; height: 32px; display: inline-flex; margin-right: 8px; vertical-align: middle;">
+                            <i class="bi bi-leaf-fill" style="color: var(--primary-green); font-size: 16px;"></i>
+                        </span>
                         SIBERSIH
                     </h5>
                     <p class="small">

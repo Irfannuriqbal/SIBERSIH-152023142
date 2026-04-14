@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Schedule;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * ScheduleController
@@ -23,8 +24,29 @@ class ScheduleController extends Controller
      */
     public function index()
     {
-        // Ambil jadwal yang belum lewat (upcoming), diurutkan by pickup_date
-        $schedules = Schedule::upcoming()->get();
+        // Jika admin membuka halaman user schedules, arahkan ke panel admin agar tidak membingungkan alur.
+        $currentUser = Auth::user();
+
+        if ($currentUser?->role === 'admin') {
+            return redirect()->route('admin.schedules.index')
+                ->with('info', 'Gunakan menu admin untuk membuat dan mengelola jadwal pengangkutan.');
+        }
+
+        $schedulesQuery = Schedule::upcoming();
+
+        if ($search = request('search')) {
+            $schedulesQuery->where('area', 'like', '%' . $search . '%');
+        }
+
+        if ($dateFrom = request('date_from')) {
+            $schedulesQuery->whereDate('pickup_date', '>=', $dateFrom);
+        }
+
+        if ($dateTo = request('date_to')) {
+            $schedulesQuery->whereDate('pickup_date', '<=', $dateTo);
+        }
+
+        $schedules = $schedulesQuery->get();
 
         return view('schedules.index', compact('schedules'));
     }

@@ -51,6 +51,26 @@
                     @csrf
                     @method('PUT')
 
+                    <!-- Field Judul Laporan -->
+                    <div class="mb-4">
+                        <label for="title" class="form-label" style="font-weight: 600; color: var(--text-dark);">
+                            📌 Judul Laporan <span style="color: #EF4444;">*</span>
+                        </label>
+                        <input type="text"
+                               class="form-control @error('title') is-invalid @enderror"
+                               id="title"
+                               name="title"
+                               placeholder="Contoh: Tumpukan Sampah di Depan Pasar"
+                               value="{{ old('title', $report->title) }}"
+                               required>
+                        <small style="color: var(--text-gray);">
+                            Gunakan judul singkat dan jelas agar laporan cepat dipahami
+                        </small>
+                        @error('title')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <!-- Field Jenis Sampah -->
                     <div class="mb-4">
                         <label for="category" class="form-label" style="font-weight: 600; color: var(--text-dark);">
