@@ -25,23 +25,27 @@ jobs:
     needs: validate
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     env:
-      EC2_HOST: ${{ secrets.EC2_HOST || secrets.HOST }}
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+      EC2_USER: ${{ secrets.EC2_USER }}
       SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
       EC2_PORT: ${{ secrets.EC2_PORT || '22' }}
 
     steps:
       - name: Validate Deploy Secrets
         run: |
-          if [ -z "$EC2_HOST" ] || [ -z "$SSH_PRIVATE_KEY" ]; then
-            echo "Missing required secret(s). Ensure EC2_HOST (or HOST) and SSH_PRIVATE_KEY are set."
+          if [ -z "$EC2_HOST" ] || [ -z "$EC2_USER" ] || [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "Missing required secret(s). Ensure EC2_HOST, EC2_USER, and SSH_PRIVATE_KEY are set."
             exit 1
           fi
+
+      - name: Debug SSH key length
+        run: echo "${SSH_PRIVATE_KEY}" | wc -c
 
       - name: Deploy to EC2 via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.EC2_HOST || secrets.HOST }}
-          username: ubuntu
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.EC2_PORT || '22' }}
           timeout: 120s
