@@ -28,6 +28,7 @@ jobs:
       EC2_HOST: ${{ secrets.EC2_HOST || secrets.HOST }}
       EC2_USER: ${{ secrets.EC2_USER || secrets.USERNAME }}
       SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      EC2_PORT: ${{ secrets.EC2_PORT || '22' }}
 
     steps:
       - name: Validate Deploy Secrets
@@ -40,12 +41,23 @@ jobs:
       - name: Deploy to EC2 via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ env.EC2_HOST }}
-          username: ${{ env.EC2_USER }}
-          key: ${{ env.SSH_PRIVATE_KEY }}
+          host: ${{ secrets.EC2_HOST || secrets.HOST }}
+          username: ${{ secrets.EC2_USER || secrets.USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.EC2_PORT || '22' }}
+          timeout: 120s
           script: |
             set -e
-            cd /var/www/sibersih
+
+            REPO_DIR="/var/www/sibersih"
+
+            if [ ! -d "$REPO_DIR/.git" ]; then
+              sudo mkdir -p "$REPO_DIR"
+              sudo chown -R "$USER":"$USER" "$REPO_DIR"
+              git clone "https://github.com/${{ github.repository }}.git" "$REPO_DIR"
+            fi
+
+            cd "$REPO_DIR"
 
             git fetch origin main
             git reset --hard origin/main
