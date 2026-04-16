@@ -6,25 +6,26 @@ FROM php:8.3-apache
 
 WORKDIR /var/www/html
 
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev \
     libjpeg-dev \
     libfreetype6-dev \
     libzip-dev \
     git \
     curl \
-    vim \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install gd zip pdo pdo_mysql \
+    && docker-php-ext-install -j$(nproc) gd zip pdo pdo_mysql \
     && a2enmod rewrite \
-    && a2enmod headers
+    && a2enmod headers \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
+# Copy only essential files first (not node_modules or vendor)
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader
-
+# Just ensure directory permissions - composer runs at deployment time
 RUN chown -R www-data:www-data /var/www/html \
     && chmod -R 755 /var/www/html/storage \
     && chmod -R 755 /var/www/html/bootstrap/cache

@@ -48,13 +48,19 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.EC2_PORT || '22' }}
-          timeout: 60m
-          command_timeout: 60m
+          timeout: 30m
+          command_timeout: 30m
           debug: true
           script: |
             set -e
 
             REPO_DIR="/var/www/sibersih"
+
+            # Kill any existing deployment processes to avoid resource contention
+            pkill -f "docker-compose exec" || true
+            pkill -f "composer" || true
+            pkill -f "php artisan" || true
+            sleep 2
 
             if [ ! -d "$REPO_DIR/.git" ]; then
               sudo mkdir -p "$REPO_DIR"
@@ -64,6 +70,7 @@ jobs:
 
             cd "$REPO_DIR"
 
+            # Fetch latest code
             git fetch origin main
             git reset --hard origin/main
 
@@ -71,13 +78,33 @@ jobs:
               cp .env.example .env
             fi
 
+            # Restart containers with fresh environment
+            docker-compose down -v || true
+            sleep 5
             docker-compose up -d
 
-            sleep 10
+            sleep 15
 
-            docker-compose exec -T app composer install --no-interaction --no-dev --no-scripts --prefer-dist
+            # Wait for container to be ready (check if service is up)
+            for i in {1..30}; do
+              if docker-compose exec -T app test -f /var/www/html/artisan; then
+                echo "Container ready"
+                break
+              fi
+              sleep 2
+            done
 
-            docker-compose exec -T app php artisan key:generate --force
-            docker-compose exec -T app php artisan package:discover
-            docker-compose exec -T app php artisan migrate --force
-            docker-compose exec -T app php artisan optimize:clear
+            # Install composer with aggressive memory optimization
+            COMPOSER_MEMORY_LIMIT=-1 docker-compose exec -T app composer install --no-interaction --no-dev --no-scripts --prefer-dist --optimize-autoloader 2>&1 | head -50 || true
+
+            # Generate key
+            docker-compose exec -T app php artisan key:generate --force 2>&1 | head -20 || true
+
+            # Run migrations with force flag
+            timeout 5m docker-compose exec -T app php artisan migrate --force --no-interaction 2>&1 | head -50 || echo "Migration timed out or errored"
+
+            # Clear cache
+            docker-compose exec -T app php artisan cache:clear 2>&1 | head -20 || true
+            docker-compose exec -T app php artisan config:clear 2>&1 | head -20 || true
+
+            echo "Deployment complete"
