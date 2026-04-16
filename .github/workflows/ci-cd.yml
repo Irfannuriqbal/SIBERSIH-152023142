@@ -98,13 +98,20 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     env:
-      EC2_HOST: ${{ secrets.EC2_HOST }}
-      EC2_USER: ${{ secrets.EC2_USER }}
+      EC2_HOST: ${{ secrets.EC2_HOST || secrets.HOST }}
+      EC2_USER: ${{ secrets.EC2_USER || secrets.USERNAME }}
       SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      - name: Validate Deploy Secrets
+        run: |
+          if [ -z "$EC2_HOST" ] || [ -z "$EC2_USER" ] || [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "Missing required secret(s). Ensure EC2_HOST (or HOST), EC2_USER (or USERNAME), and SSH_PRIVATE_KEY are set."
+            exit 1
+          fi
 
       - name: Configure SSH
         run: |
