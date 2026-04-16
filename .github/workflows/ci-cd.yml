@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate Docker Compose File
-        run: docker compose -f docker-compose.yml config -q
+        run: docker-compose -f docker-compose.yml config -q
 
   deploy:
     name: Deploy to EC2
@@ -70,8 +70,8 @@ jobs:
               cp .env.example .env
             fi
 
-            docker compose up -d --build
+            docker-compose up -d --build
 
-            docker compose exec -T app php artisan key:generate --force
-            docker compose exec -T app php artisan migrate --force
-            docker compose exec -T app php artisan optimize:clear
+            docker-compose exec -T app php artisan key:generate --force
+            docker-compose exec -T app php artisan migrate --force
+            docker-compose exec -T app php artisan optimize:clear
