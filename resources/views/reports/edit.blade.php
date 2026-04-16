@@ -149,7 +149,7 @@
                                     Foto Saat Ini
                                 </p>
                                 <div style="background-color: var(--background-light); border: 2px dashed var(--border-light); border-radius: 8px; padding: 12px; display: inline-block;">
-                                    <img src="{{ Storage::url($report->photo_url) }}" alt="Foto Laporan" style="max-height: 150px; border-radius: 6px;">
+                                    <img src="{{ \Illuminate\Support\Str::startsWith($report->photo_url, ['http://', 'https://']) ? $report->photo_url : Storage::url($report->photo_url) }}" alt="Foto Laporan" style="max-height: 150px; border-radius: 6px;">
                                 </div>
                             </div>
                         @endif

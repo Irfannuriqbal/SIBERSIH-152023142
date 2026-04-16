@@ -46,7 +46,7 @@
             
             <!-- Photo Section -->
             @if($report->photo_url)
-                <img src="{{ Storage::url($report->photo_url) }}" alt="Foto Laporan" class="card-img-top" style="height: 400px; object-fit: cover;">
+                <img src="{{ \Illuminate\Support\Str::startsWith($report->photo_url, ['http://', 'https://']) ? $report->photo_url : Storage::url($report->photo_url) }}" alt="Foto Laporan" class="card-img-top" style="height: 400px; object-fit: cover;">
             @else
                 <div style="height: 200px; background: linear-gradient(135deg, var(--light-green) 0%, #AED6F1 100%); display: flex; align-items: center; justify-content: center;">
                     <div style="text-align: center; color: var(--primary-dark); opacity: 0.5;">

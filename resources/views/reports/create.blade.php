@@ -38,7 +38,7 @@
             <div class="card-body">
 
                 <!-- Form Buat Laporan -->
-                <form action="{{ route('reports.store') }}" method="POST" enctype="multipart/form-data">
+                <form method="POST" action="/reports" enctype="multipart/form-data">
                     @csrf
 
                     <!-- Field Judul Laporan -->
@@ -136,11 +136,7 @@
                         
                         <!-- File Input -->
                         <div class="input-group">
-                            <input type="file" 
-                                   class="form-control @error('photo') is-invalid @enderror" 
-                                   id="photo" 
-                                   name="photo" 
-                                   accept="image/*">
+                            <input type="file" id="photo" name="photo" class="form-control">
                         </div>
                         <small style="color: var(--text-gray); display: block; margin-top: 8px;">
                             Format: JPG, PNG, GIF | Ukuran maksimal: 2MB | Minimal 1 foto yang jelas menunjukkan kondisi sampah
