@@ -50,8 +50,6 @@ class ReportController extends Controller
 
     public function store(Request $request)
     {
-        dd($request->all(), $request->file('photo'));
-
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
