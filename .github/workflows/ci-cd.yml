@@ -49,6 +49,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.EC2_PORT || '22' }}
           timeout: 60m
+          command_timeout: 60m
           debug: true
           script: |
             set -e
@@ -70,7 +71,7 @@ jobs:
               cp .env.example .env
             fi
 
-            docker-compose up -d --build
+            docker-compose up -d
 
             sleep 10
 
